@@ -28,3 +28,18 @@ R 4.6.2, Seurat 5.5.0, Matrix 1.7.6, ggplot2 4.0.3, patchwork 1.3.2, ragg 1.5.2,
 - `03_organoid_FigS3.R`: Filter to M-G-, normalize full RNA libraries with Seurat, and render S3 with exact state-level counts and co-detection tables.
 
 Comparison is descriptive: native and organoid data are separate samples, not a stage-matched cohort, and RNA detection does not establish signaling activity or lineage fate.
+
+### Four-panel revision of Figure S3 with CellChat
+
+Run this step separately to keep Figure 4, S2, and the earlier S3 outputs intact.
+Install the pinned [CellChat](https://doi.org/10.1038/s41596-024-01045-4) build alongside the packages above:
+
+```r
+remotes::install_github("jinworks/CellChat@75253cd0c9e68410e6e721a6d3a0419a1d7e358f", upgrade = "never")
+```
+
+```sh
+bash run_s3_cellchat.sh
+```
+
+This step uses only the verified `cSGO-Epithelial.h5ad` input, located via `FCDB_DATA_DIR` (default: `data`). Outputs are written below `s3_cellchat_output/` with 180-mm vector PDF and 600-dpi PNG, expression/detection tables, full CellChat scores for all tested directions and TGFb pairs, and directed weighted strength for the target pair and pathway. The UMAP shows all 4,522 baseline cells; the 12-gene DotPlot, co-detection and CellChat use the six major author-annotated states (4,438 cells). Trimean is primary, 10% trimmed mean is sensitivity, and spatial information, population-size weighting, and biological-replicate significance claims are not included. Permutation P values describe the within-object inference, not independent biological replication.
